@@ -1,0 +1,339 @@
+drwxr-xr-x	blame/blame	bin/
+-rwxr-xr-x	blame/blame	bin/rc-status
+drwxr-xr-x	blame/blame	etc/
+drwxr-xr-x	blame/blame	etc/conf.d/
+-rw-r--r--	blame/blame	etc/conf.d/agetty
+-rw-r--r--	blame/blame	etc/conf.d/bootmisc
+-rw-r--r--	blame/blame	etc/conf.d/consolefont
+-rw-r--r--	blame/blame	etc/conf.d/devfs
+-rw-r--r--	blame/blame	etc/conf.d/dmesg
+-rw-r--r--	blame/blame	etc/conf.d/fsck
+-rw-r--r--	blame/blame	etc/conf.d/hostname
+-rw-r--r--	blame/blame	etc/conf.d/hwclock
+-rw-r--r--	blame/blame	etc/conf.d/keymaps
+-rw-r--r--	blame/blame	etc/conf.d/killprocs
+-rw-r--r--	blame/blame	etc/conf.d/localmount
+-rw-r--r--	blame/blame	etc/conf.d/modules
+-rw-r--r--	blame/blame	etc/conf.d/mtab
+-rw-r--r--	blame/blame	etc/conf.d/net-online
+-rw-r--r--	blame/blame	etc/conf.d/netmount
+-rw-r--r--	blame/blame	etc/conf.d/network
+-rw-r--r--	blame/blame	etc/conf.d/seedrng
+-rw-r--r--	blame/blame	etc/conf.d/staticroute
+-rw-r--r--	blame/blame	etc/conf.d/swap
+-rw-r--r--	blame/blame	etc/conf.d/swclock
+drwxr-xr-x	blame/blame	etc/init.d/
+-rwxr-xr-x	blame/blame	etc/init.d/agetty
+-rwxr-xr-x	blame/blame	etc/init.d/binfmt
+-rwxr-xr-x	blame/blame	etc/init.d/bootmisc
+-rwxr-xr-x	blame/blame	etc/init.d/cgroups
+-rwxr-xr-x	blame/blame	etc/init.d/consolefont
+-rwxr-xr-x	blame/blame	etc/init.d/devfs
+-rwxr-xr-x	blame/blame	etc/init.d/dmesg
+-rwxr-xr-x	blame/blame	etc/init.d/fsck
+lrwxrwxrwx	blame/blame	etc/init.d/functions.sh -> /usr/libexec/rc/sh/functions.sh
+-rwxr-xr-x	blame/blame	etc/init.d/hostname
+-rwxr-xr-x	blame/blame	etc/init.d/hwclock
+-rwxr-xr-x	blame/blame	etc/init.d/keymaps
+-rwxr-xr-x	blame/blame	etc/init.d/killprocs
+-rwxr-xr-x	blame/blame	etc/init.d/local
+-rwxr-xr-x	blame/blame	etc/init.d/localmount
+-rwxr-xr-x	blame/blame	etc/init.d/loopback
+-rwxr-xr-x	blame/blame	etc/init.d/modules
+-rwxr-xr-x	blame/blame	etc/init.d/mount-ro
+-rwxr-xr-x	blame/blame	etc/init.d/mtab
+-rwxr-xr-x	blame/blame	etc/init.d/net-online
+-rwxr-xr-x	blame/blame	etc/init.d/netmount
+-rwxr-xr-x	blame/blame	etc/init.d/network
+-rwxr-xr-x	blame/blame	etc/init.d/numlock
+-rwxr-xr-x	blame/blame	etc/init.d/osclock
+-rwxr-xr-x	blame/blame	etc/init.d/procfs
+-rwxr-xr-x	blame/blame	etc/init.d/root
+-rwxr-xr-x	blame/blame	etc/init.d/runsvdir
+-rwxr-xr-x	blame/blame	etc/init.d/s6-svscan
+-rwxr-xr-x	blame/blame	etc/init.d/save-keymaps
+-rwxr-xr-x	blame/blame	etc/init.d/save-termencoding
+-rwxr-xr-x	blame/blame	etc/init.d/savecache
+-rwxr-xr-x	blame/blame	etc/init.d/seedrng
+-rwxr-xr-x	blame/blame	etc/init.d/staticroute
+-rwxr-xr-x	blame/blame	etc/init.d/swap
+-rwxr-xr-x	blame/blame	etc/init.d/swclock
+-rwxr-xr-x	blame/blame	etc/init.d/sysctl
+-rwxr-xr-x	blame/blame	etc/init.d/sysfs
+-rwxr-xr-x	blame/blame	etc/init.d/termencoding
+-rwxr-xr-x	blame/blame	etc/init.d/user
+drwxr-xr-x	blame/blame	etc/local.d/
+-rw-r--r--	blame/blame	etc/local.d/README
+drwxr-xr-x	blame/blame	etc/pam.d/
+-rw-r--r--	blame/blame	etc/pam.d/start-stop-daemon
+-rw-r--r--	blame/blame	etc/pam.d/supervise-daemon
+-rw-r--r--	blame/blame	etc/rc.conf
+drwxr-xr-x	blame/blame	etc/runlevels/
+drwxr-xr-x	blame/blame	etc/runlevels/boot/
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/binfmt -> /etc/init.d/binfmt
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/bootmisc -> /etc/init.d/bootmisc
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/fsck -> /etc/init.d/fsck
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/hostname -> /etc/init.d/hostname
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/hwclock -> /etc/init.d/hwclock
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/keymaps -> /etc/init.d/keymaps
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/localmount -> /etc/init.d/localmount
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/loopback -> /etc/init.d/loopback
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/modules -> /etc/init.d/modules
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/mtab -> /etc/init.d/mtab
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/network -> /etc/init.d/network
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/procfs -> /etc/init.d/procfs
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/root -> /etc/init.d/root
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/save-keymaps -> /etc/init.d/save-keymaps
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/save-termencoding -> /etc/init.d/save-termencoding
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/seedrng -> /etc/init.d/seedrng
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/staticroute -> /etc/init.d/staticroute
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/swap -> /etc/init.d/swap
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/sysctl -> /etc/init.d/sysctl
+lrwxrwxrwx	blame/blame	etc/runlevels/boot/termencoding -> /etc/init.d/termencoding
+drwxr-xr-x	blame/blame	etc/runlevels/default/
+lrwxrwxrwx	blame/blame	etc/runlevels/default/local -> /etc/init.d/local
+lrwxrwxrwx	blame/blame	etc/runlevels/default/netmount -> /etc/init.d/netmount
+drwxr-xr-x	blame/blame	etc/runlevels/nonetwork/
+lrwxrwxrwx	blame/blame	etc/runlevels/nonetwork/local -> /etc/init.d/local
+drwxr-xr-x	blame/blame	etc/runlevels/shutdown/
+lrwxrwxrwx	blame/blame	etc/runlevels/shutdown/killprocs -> /etc/init.d/killprocs
+lrwxrwxrwx	blame/blame	etc/runlevels/shutdown/mount-ro -> /etc/init.d/mount-ro
+lrwxrwxrwx	blame/blame	etc/runlevels/shutdown/savecache -> /etc/init.d/savecache
+drwxr-xr-x	blame/blame	etc/runlevels/sysinit/
+lrwxrwxrwx	blame/blame	etc/runlevels/sysinit/cgroups -> /etc/init.d/cgroups
+lrwxrwxrwx	blame/blame	etc/runlevels/sysinit/devfs -> /etc/init.d/devfs
+lrwxrwxrwx	blame/blame	etc/runlevels/sysinit/dmesg -> /etc/init.d/dmesg
+lrwxrwxrwx	blame/blame	etc/runlevels/sysinit/sysfs -> /etc/init.d/sysfs
+drwxr-xr-x	blame/blame	etc/sysctl.d/
+-rw-r--r--	blame/blame	etc/sysctl.d/README
+drwxr-xr-x	blame/blame	sbin/
+-rwxr-xr-x	blame/blame	sbin/openrc
+-rwxr-xr-x	blame/blame	sbin/openrc-init
+-rwxr-xr-x	blame/blame	sbin/openrc-run
+-rwxr-xr-x	blame/blame	sbin/openrc-shutdown
+-rwxr-xr-x	blame/blame	sbin/rc-service
+-rwxr-xr-x	blame/blame	sbin/rc-sstat
+-rwxr-xr-x	blame/blame	sbin/rc-update
+-rwxr-xr-x	blame/blame	sbin/start-stop-daemon
+-rwxr-xr-x	blame/blame	sbin/supervise-daemon
+drwxr-xr-x	blame/blame	usr/
+drwxr-xr-x	blame/blame	usr/include/
+-rw-r--r--	blame/blame	usr/include/einfo.h
+-rw-r--r--	blame/blame	usr/include/rc.h
+drwxr-xr-x	blame/blame	usr/lib/
+lrwxrwxrwx	blame/blame	usr/lib/libeinfo.so -> libeinfo.so.1
+-rwxr-xr-x	blame/blame	usr/lib/libeinfo.so.1
+lrwxrwxrwx	blame/blame	usr/lib/librc.so -> librc.so.1
+-rwxr-xr-x	blame/blame	usr/lib/librc.so.1
+drwxr-xr-x	blame/blame	usr/lib/pkgconfig/
+-rw-r--r--	blame/blame	usr/lib/pkgconfig/einfo.pc
+-rw-r--r--	blame/blame	usr/lib/pkgconfig/openrc.pc
+drwxr-xr-x	blame/blame	usr/lib/security/
+-rwxr-xr-x	blame/blame	usr/lib/security/pam_openrc.so
+drwxr-xr-x	blame/blame	usr/libexec/
+drwxr-xr-x	blame/blame	usr/libexec/rc/
+drwxr-xr-x	blame/blame	usr/libexec/rc/bin/
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/checkpath
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/ebegin
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/eend
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/eerror
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/eerrorn
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/eindent
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/einfo
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/einfon
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/eoutdent
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/esyslog
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/eval_ecolors
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/ewaitfile
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/ewarn
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/ewarnn
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/ewend
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/fstabinfo
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/get_options
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/is_newer_than
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/is_older_than
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/kill_all
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/mountinfo
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/on_ac_power
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/openrc-user
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/rc-depend
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/save_options
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_crashed
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_get_value
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_hotplugged
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_inactive
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_set_value
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_started
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_started_daemon
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_starting
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_stopped
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_stopping
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/service_wasinactive
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/shell_var
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/vebegin
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/veend
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/veindent
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/veinfo
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/veoutdent
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/vewarn
+-rwxr-xr-x	blame/blame	usr/libexec/rc/bin/vewend
+drwxr-xr-x	blame/blame	usr/libexec/rc/sbin/
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_crashed
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_failed
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_hotplugged
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_inactive
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_started
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_starting
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_stopped
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_stopping
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/mark_service_wasinactive
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/rc-abort
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/seedrng
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sbin/swclock
+drwxr-xr-x	blame/blame	usr/libexec/rc/sh/
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sh/binfmt.sh
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sh/cgroup-release-agent.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/sh/functions.sh
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sh/gendepends.sh
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sh/init-early.sh
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sh/init.sh
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sh/openrc-run.sh
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sh/openrc-user.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/sh/rc-cgroup.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/sh/rc-functions.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/sh/rc-mount.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/sh/runit.sh
+-rwxr-xr-x	blame/blame	usr/libexec/rc/sh/s6-svscanboot.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/sh/s6.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/sh/start-stop-daemon.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/sh/supervise-daemon.sh
+-rw-r--r--	blame/blame	usr/libexec/rc/version
+drwxr-xr-x	blame/blame	usr/share/
+drwxr-xr-x	blame/blame	usr/share/bash-completion/
+drwxr-xr-x	blame/blame	usr/share/bash-completion/completions/
+-rw-r--r--	blame/blame	usr/share/bash-completion/completions/openrc
+-rw-r--r--	blame/blame	usr/share/bash-completion/completions/rc-service
+-rw-r--r--	blame/blame	usr/share/bash-completion/completions/rc-status
+-rw-r--r--	blame/blame	usr/share/bash-completion/completions/rc-update
+drwxr-xr-x	blame/blame	usr/share/man/
+drwxr-xr-x	blame/blame	usr/share/man/man3/
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ebegin.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ebeginn.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ebeginv.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ebeginvn.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ebracket.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eend.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eendv.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eerror.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eerrorn.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eerrorx.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eindent.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eindentv.3.gz -> einfo.3.gz
+-rw-r--r--	blame/blame	usr/share/man/man3/einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/einfon.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/einfov.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/einfovn.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eoutdent.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eoutdentv.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/eprefix.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ewarn.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ewarnn.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ewarnv.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ewarnvn.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ewarnx.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ewend.3.gz -> einfo.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/ewendv.3.gz -> einfo.3.gz
+-rw-r--r--	blame/blame	usr/share/man/man3/rc_config.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_config_list.3.gz -> rc_config.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_config_load.3.gz -> rc_config.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_config_value.3.gz -> rc_config.3.gz
+-rw-r--r--	blame/blame	usr/share/man/man3/rc_deptree.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_deptree_depend.3.gz -> rc_deptree.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_deptree_depends.3.gz -> rc_deptree.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_deptree_free.3.gz -> rc_deptree.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_deptree_load.3.gz -> rc_deptree.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_deptree_order.3.gz -> rc_deptree.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_deptree_update.3.gz -> rc_deptree.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_deptree_update_needed.3.gz -> rc_deptree.3.gz
+-rw-r--r--	blame/blame	usr/share/man/man3/rc_find_pids.3.gz
+-rw-r--r--	blame/blame	usr/share/man/man3/rc_plugin_hook.3.gz
+-rw-r--r--	blame/blame	usr/share/man/man3/rc_runlevel.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_runlevel_exists.3.gz -> rc_runlevel.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_runlevel_get.3.gz -> rc_runlevel.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_runlevel_list.3.gz -> rc_runlevel.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_runlevel_set.3.gz -> rc_runlevel.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_runlevel_starting.3.gz -> rc_runlevel.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_runlevel_stopping.3.gz -> rc_runlevel.3.gz
+-rw-r--r--	blame/blame	usr/share/man/man3/rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_add.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_daemon_set.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_daemons_crashed.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_delete.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_description.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_exists.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_extra_commands.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_in_runlevel.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_mark.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_plugable.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_resolve.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_schedule_clear.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_schedule_start.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_started_daemon.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_state.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_value_get.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_service_value_set.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_services_in_runlevel.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_services_in_state.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_services_scheduled.3.gz -> rc_service.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_services_scheduled_by.3.gz -> rc_service.3.gz
+-rw-r--r--	blame/blame	usr/share/man/man3/rc_stringlist.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_stringlist_add.3.gz -> rc_stringlist.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_stringlist_addu.3.gz -> rc_stringlist.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_stringlist_delete.3.gz -> rc_stringlist.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_stringlist_free.3.gz -> rc_stringlist.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_stringlist_new.3.gz -> rc_stringlist.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_stringlist_sort.3.gz -> rc_stringlist.3.gz
+lrwxrwxrwx	blame/blame	usr/share/man/man3/rc_yesno.3.gz -> rc_config.3.gz
+drwxr-xr-x	blame/blame	usr/share/man/man8/
+-rw-r--r--	blame/blame	usr/share/man/man8/openrc-init.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/openrc-run.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/openrc-shutdown.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/openrc.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/rc-service.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/rc-sstat.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/rc-status.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/rc-update.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/start-stop-daemon.8.gz
+-rw-r--r--	blame/blame	usr/share/man/man8/supervise-daemon.8.gz
+drwxr-xr-x	blame/blame	usr/share/openrc/
+drwxr-xr-x	blame/blame	usr/share/openrc/support/
+drwxr-xr-x	blame/blame	usr/share/openrc/support/deptree2dot/
+-rw-r--r--	blame/blame	usr/share/openrc/support/deptree2dot/README.md
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/deptree2dot/deptree2dot
+drwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/
+-rw-r--r--	blame/blame	usr/share/openrc/support/init.d.examples/README.md
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/avahi-dnsconfd
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/avahid
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/dbus
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/dhcpcd
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/hald
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/named
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/ntpd
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/openvpn
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/polkitd
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/sshd
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/init.d.examples/wpa_supplicant
+drwxr-xr-x	blame/blame	usr/share/openrc/support/openvpn/
+-rw-r--r--	blame/blame	usr/share/openrc/support/openvpn/README.md
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/openvpn/down.sh
+-rwxr-xr-x	blame/blame	usr/share/openrc/support/openvpn/up.sh
+drwxr-xr-x	blame/blame	usr/share/openrc/support/sysvinit/
+-rw-r--r--	blame/blame	usr/share/openrc/support/sysvinit/README.md
+-rw-r--r--	blame/blame	usr/share/openrc/support/sysvinit/halt.sh
+-rw-r--r--	blame/blame	usr/share/openrc/support/sysvinit/inittab
+drwxr-xr-x	blame/blame	usr/share/zsh/
+drwxr-xr-x	blame/blame	usr/share/zsh/site-functions/
+-rw-r--r--	blame/blame	usr/share/zsh/site-functions/_openrc
+-rw-r--r--	blame/blame	usr/share/zsh/site-functions/_rc-service
+-rw-r--r--	blame/blame	usr/share/zsh/site-functions/_rc-status
+-rw-r--r--	blame/blame	usr/share/zsh/site-functions/_rc-update

@@ -1,0 +1,18 @@
+drwxr-xr-x	blame/blame	usr/
+drwxr-xr-x	blame/blame	usr/bin/
+lrwxrwxrwx	blame/blame	usr/bin/ld.mold -> mold
+-rwxr-xr-x	blame/blame	usr/bin/mold
+drwxr-xr-x	blame/blame	usr/lib64/
+drwxr-xr-x	blame/blame	usr/lib64/mold/
+-rwxr-xr-x	blame/blame	usr/lib64/mold/mold-wrapper.so
+drwxr-xr-x	blame/blame	usr/libexec/
+drwxr-xr-x	blame/blame	usr/libexec/mold/
+lrwxrwxrwx	blame/blame	usr/libexec/mold/ld -> ../../bin/mold
+drwxr-xr-x	blame/blame	usr/share/
+drwxr-xr-x	blame/blame	usr/share/doc/
+drwxr-xr-x	blame/blame	usr/share/doc/mold/
+-rw-r--r--	blame/blame	usr/share/doc/mold/LICENSE
+drwxr-xr-x	blame/blame	usr/share/man/
+drwxr-xr-x	blame/blame	usr/share/man/man1/
+lrwxrwxrwx	blame/blame	usr/share/man/man1/ld.mold.1.gz -> mold.1.gz
+-rw-r--r--	blame/blame	usr/share/man/man1/mold.1.gz

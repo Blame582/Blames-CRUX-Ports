@@ -1,0 +1,878 @@
+# CRUX 3.8 — OpenRC Installation and SysVinit Migration
+
+This document describes how to install and configure the OpenRC package on CRUX 3.8 and migrate an existing SysVinit installation to OpenRC.
+
+The procedure is intentionally hardware- and desktop-independent. Service names, network interfaces, and optional desktop services must be adapted to the individual system.
+
+The examples assume the OpenRC package is version 0.63.3.
+
+---
+
+## 1. Requirements
+
+Before beginning, make sure the existing CRUX installation is bootable and that you have:
+
+* A working CRUX 3.8 installation
+* Root access
+* The OpenRC package
+* A working kernel
+* A working device manager such as eudev
+* The services you intend to run already installed
+
+Keep the existing SysVinit configuration until OpenRC has been successfully tested.
+
+Do **not** remove the original `/etc/inittab` or the old init binary during the migration.
+
+---
+
+# 2. Install the OpenRC package
+
+Install the OpenRC package using `pkgadd`.
+
+For example:
+
+```sh
+pkgadd -f /path/to/openrc#0.63.3-1.pkg.tar.gz
+```
+
+Verify the installation:
+
+```sh
+openrc --version
+```
+
+Also verify that OpenRC installed its init binary:
+
+```sh
+ls -l /sbin/openrc-init
+```
+
+The package should provide:
+
+```text
+/sbin/openrc-init
+/etc/rc.conf
+/etc/init.d/
+/etc/runlevels/
+```
+
+---
+
+# 3. Preserve the existing SysVinit
+
+Before changing `/sbin/init`, preserve the existing init program:
+
+```sh
+mv /sbin/init /sbin/init.sysv
+```
+
+Create the OpenRC init link:
+
+```sh
+ln -s /sbin/openrc-init /sbin/init
+```
+
+Verify it:
+
+```sh
+ls -l /sbin/init
+```
+
+It should resolve to:
+
+```text
+/sbin/init -> /sbin/openrc-init
+```
+
+The original init remains available as:
+
+```text
+/sbin/init.sysv
+```
+
+Keep it until OpenRC has been completely tested.
+
+Also retain the existing:
+
+```text
+/etc/inittab
+```
+
+as a recovery/reference copy.
+
+---
+
+# 4. Understand the OpenRC runlevels
+
+OpenRC does not use SysVinit's `/etc/inittab` as its primary service-management mechanism.
+
+Services are placed into runlevels.
+
+The normal arrangement is:
+
+```text
+sysinit
+boot
+default
+nonetwork
+shutdown
+```
+
+The exact runlevels used by a system depend on its configuration.
+
+Inspect the existing runlevels:
+
+```sh
+rc-status
+```
+
+and:
+
+```sh
+rc-update show
+```
+
+Services are added with:
+
+```sh
+rc-update add SERVICE RUNLEVEL
+```
+
+For example:
+
+```sh
+rc-update add crond default
+```
+
+Remove a service with:
+
+```sh
+rc-update del SERVICE RUNLEVEL
+```
+
+---
+
+# 5. Identify the services currently started by SysVinit
+
+Before converting anything, inspect the old configuration.
+
+Look at:
+
+```sh
+cat /etc/inittab
+```
+
+and:
+
+```sh
+cat /etc/rc.multi
+```
+
+Also inspect:
+
+```sh
+ls -l /etc/rc.d/
+```
+
+The purpose is to determine which services the existing system actually starts.
+
+Do not blindly convert every script in `/etc/rc.d/`.
+
+A system may contain scripts for services that are installed but not normally used.
+
+---
+
+# 6. Convert services to OpenRC
+
+OpenRC service scripts belong in:
+
+```text
+/etc/init.d/
+```
+
+An OpenRC service normally begins with:
+
+```sh
+#!/sbin/openrc-run
+```
+
+A simple service can look like:
+
+```sh
+#!/sbin/openrc-run
+
+description="Example service"
+
+command="/usr/bin/example"
+
+depend() {
+    need localmount
+    after bootmisc
+}
+```
+
+Make the service executable:
+
+```sh
+chmod 755 /etc/init.d/example
+```
+
+Set the correct ownership:
+
+```sh
+chown root:root /etc/init.d/example
+```
+
+Test it before adding it to a runlevel:
+
+```sh
+rc-service example start
+```
+
+Then:
+
+```sh
+rc-service example status
+```
+
+If it works:
+
+```sh
+rc-update add example default
+```
+
+---
+
+# 7. Do not automatically translate every SysV script
+
+A SysV script such as:
+
+```sh
+#!/bin/sh
+
+case "$1" in
+    start)
+        ...
+        ;;
+    stop)
+        ...
+        ;;
+esac
+```
+
+is not automatically an OpenRC service simply because it is placed in `/etc/init.d/`.
+
+Services should use OpenRC's service framework:
+
+```sh
+#!/sbin/openrc-run
+```
+
+and OpenRC functions such as:
+
+```sh
+start()
+stop()
+depend()
+start_pre()
+start_post()
+stop_pre()
+stop_post()
+```
+
+Use the existing SysV script as a reference for what the service actually needs to do, rather than copying the entire SysV control structure.
+
+---
+
+# 8. TTYs and getty
+
+SysVinit systems commonly define consoles in `/etc/inittab`.
+
+For example:
+
+```text
+c1:2:respawn:/sbin/agetty ...
+c2:2:respawn:/sbin/agetty ...
+```
+
+With OpenRC, use the supplied `agetty` service rather than modifying the OpenRC service itself.
+
+Create the required instances and add them to the appropriate runlevel.
+
+For example:
+
+```sh
+rc-update add agetty.tty1 default
+rc-update add agetty.tty2 default
+rc-update add agetty.tty3 default
+rc-update add agetty.tty4 default
+rc-update add agetty.tty5 default
+rc-update add agetty.tty6 default
+```
+
+The number of consoles is a system preference. A machine does not have to use six.
+
+Verify:
+
+```sh
+rc-update show | grep agetty
+```
+
+---
+
+# 9. Device management
+
+CRUX systems using eudev need the device manager to be running correctly during boot.
+
+Verify that eudev is installed:
+
+```sh
+which udevd
+which udevadm
+```
+
+Typical locations are:
+
+```text
+/sbin/udevd
+/sbin/udevadm
+```
+
+Check the device tree:
+
+```sh
+ls /dev
+```
+
+and inspect the kernel/device-manager messages:
+
+```sh
+dmesg | grep -iE 'udev|firmware|device'
+```
+
+The exact OpenRC integration for eudev depends on the eudev/OpenRC packages being used. Do not assume that every CRUX installation provides an `/etc/init.d/udev` service.
+
+The important requirement is that device discovery is functioning before services requiring those devices start.
+
+---
+
+# 10. Kernel modules
+
+Hardware-specific kernel modules should be loaded during boot rather than hard-coded into unrelated services.
+
+OpenRC systems can use:
+
+```text
+/etc/modules.d/
+```
+
+For example:
+
+```sh
+mkdir -p /etc/modules.d
+nano /etc/modules.d/modules.conf
+```
+
+The file can contain the modules required by the particular system:
+
+```text
+module_name
+another_module
+```
+
+Then enable the OpenRC modules service:
+
+```sh
+rc-update add modules boot
+```
+
+Verify:
+
+```sh
+cat /etc/modules.d/modules.conf
+```
+
+and:
+
+```sh
+rc-update show | grep modules
+```
+
+Do not put hardware-specific module names into the OpenRC package itself. The administrator determines which modules their machine requires.
+
+---
+
+# 11. Diagnosing a missing network interface
+
+Do not assume that a network failure is a DHCP or WPA problem.
+
+First determine whether the kernel has created the interface:
+
+```sh
+ip link show
+```
+
+If only the loopback interface is present, check loaded modules:
+
+```sh
+lsmod
+```
+
+and inspect the kernel messages:
+
+```sh
+dmesg | grep -iE 'firmware|network|wireless|ethernet'
+```
+
+Then check the available network devices:
+
+```sh
+ls /sys/class/net/
+```
+
+If the required kernel driver is known, test it manually:
+
+```sh
+modprobe DRIVER_NAME
+```
+
+Then check again:
+
+```sh
+ip link show
+```
+
+If the interface appears after loading the module manually, add the appropriate module to:
+
+```text
+/etc/modules.d/modules.conf
+```
+
+This method avoids putting assumptions about a particular network adapter into the OpenRC configuration.
+
+---
+
+# 12. Network service
+
+The OpenRC package does not need to dictate a particular network implementation.
+
+A system can use:
+
+* DHCP
+* static configuration
+* wpa_supplicant
+* dhcpcd
+* another network manager
+* an existing CRUX network configuration
+
+The OpenRC service should reflect the administrator's actual network setup.
+
+For a simple wireless configuration using `wpa_supplicant` and `dhcpcd`, an OpenRC service can be structured as:
+
+```sh
+#!/sbin/openrc-run
+
+description="Wireless network"
+
+depend() {
+    need loopback
+    after localmount
+}
+
+start() {
+    ebegin "Starting wireless network"
+
+    /usr/sbin/wpa_supplicant -B \
+        -i INTERFACE \
+        -c /etc/wpa_supplicant.conf
+
+    /sbin/dhcpcd -t 10 INTERFACE
+
+    eend $?
+}
+
+stop() {
+    ebegin "Stopping wireless network"
+
+    /sbin/dhcpcd -x INTERFACE
+    /usr/sbin/wpa_cli -i INTERFACE terminate
+
+    eend $?
+}
+```
+
+Replace `INTERFACE` with the actual interface on the target machine.
+
+Find it with:
+
+```sh
+ip link show
+```
+
+After creating the service:
+
+```sh
+chmod 755 /etc/init.d/net
+chown root:root /etc/init.d/net
+```
+
+Test it manually:
+
+```sh
+rc-service net start
+```
+
+Then:
+
+```sh
+rc-service net status
+```
+
+Only add it to the boot configuration after the manual test succeeds:
+
+```sh
+rc-update add net default
+```
+
+---
+
+# 13. Avoid duplicate network services
+
+If a custom `net` service is being used, do not simultaneously start another service that manages the same interface.
+
+Inspect:
+
+```sh
+rc-update show
+```
+
+Look for services such as:
+
+```text
+network
+net
+netmount
+```
+
+Only enable the services actually required by the system.
+
+Running two independent network managers against the same interface can cause:
+
+* duplicate DHCP clients
+* competing routes
+* duplicate wpa_supplicant processes
+* interfaces repeatedly going up and down
+
+---
+
+# 14. Cron
+
+If the system uses cron:
+
+```sh
+rc-update add crond default
+```
+
+Verify:
+
+```sh
+rc-update show | grep crond
+```
+
+Test before rebooting:
+
+```sh
+rc-service crond start
+rc-service crond status
+```
+
+---
+
+# 15. Display manager
+
+A graphical login manager such as SLiM is optional.
+
+If SLiM is installed, its OpenRC service can be kept separate from the OpenRC package.
+
+A basic service may be:
+
+```sh
+#!/sbin/openrc-run
+
+description="SLiM display manager"
+
+command="/usr/bin/slim"
+command_args="-d"
+
+depend() {
+    need localmount
+    after net
+}
+```
+
+Install it as:
+
+```text
+/etc/init.d/slim
+```
+
+Then:
+
+```sh
+chmod 755 /etc/init.d/slim
+chown root:root /etc/init.d/slim
+```
+
+Enable it:
+
+```sh
+rc-update add slim default
+```
+
+A system without a graphical login manager does not need this step.
+
+---
+
+# 16. Check the complete configuration before rebooting
+
+This is the most important step.
+
+Check the init link:
+
+```sh
+ls -l /sbin/init
+```
+
+Check the OpenRC version:
+
+```sh
+openrc --version
+```
+
+Check the runlevels:
+
+```sh
+rc-update show
+```
+
+Check enabled services:
+
+```sh
+rc-status
+```
+
+Check the service files:
+
+```sh
+ls -l /etc/init.d/
+```
+
+Check kernel modules:
+
+```sh
+lsmod
+```
+
+Check network interfaces:
+
+```sh
+ip link show
+```
+
+Check eudev:
+
+```sh
+which udevd
+which udevadm
+```
+
+Check the kernel command line:
+
+```sh
+cat /proc/cmdline
+```
+
+If possible, test important services manually:
+
+```sh
+rc-service net start
+rc-service crond start
+```
+
+and, if applicable:
+
+```sh
+rc-service slim start
+```
+
+Do not reboot until the services required for recovery have been tested.
+
+---
+
+# 17. First reboot
+
+Once the configuration has been checked, reboot through OpenRC:
+
+```sh
+openrc-shutdown -r now
+```
+
+If sudo is configured:
+
+```sh
+sudo openrc-shutdown -r now
+```
+
+Watch the boot messages.
+
+The first boot should be treated as a test of:
+
+1. device initialization
+2. kernel modules
+3. network initialization
+4. TTY/getty startup
+5. cron
+6. optional graphical services
+
+---
+
+# 18. If networking fails after reboot
+
+Do not immediately rebuild the network configuration.
+
+First run:
+
+```sh
+ip link show
+```
+
+If the expected network interface is completely absent, investigate the driver:
+
+```sh
+lsmod
+```
+
+and:
+
+```sh
+dmesg | grep -iE 'firmware|network|wireless|ethernet'
+```
+
+Try loading the suspected driver:
+
+```sh
+modprobe DRIVER_NAME
+```
+
+Then:
+
+```sh
+ip link show
+```
+
+If the interface appears, the network service itself may be fine. The missing piece is early module loading.
+
+Check:
+
+```sh
+cat /etc/modules.d/modules.conf
+```
+
+and:
+
+```sh
+rc-update show | grep modules
+```
+
+If the interface exists but networking still fails, then investigate the network service:
+
+```sh
+rc-service net status
+```
+
+and:
+
+```sh
+rc-service net restart
+```
+
+This separates **device discovery**, **driver loading**, and **network configuration** instead of treating all three as one problem.
+
+---
+
+# 19. Recovery if OpenRC does not boot correctly
+
+Keep the original SysVinit files until the OpenRC migration is proven.
+
+The original init is preserved as:
+
+```text
+/sbin/init.sysv
+```
+
+The original configuration should also remain available:
+
+```text
+/etc/inittab
+/etc/rc.d/
+```
+
+If the machine cannot boot normally, use the CRUX installation media or another recovery environment to mount the installation and inspect:
+
+```text
+/etc/rc.conf
+/etc/init.d/
+/etc/runlevels/
+/etc/modules.d/
+/etc/inittab
+```
+
+Do not delete the old SysV configuration until the OpenRC installation has survived multiple normal boots.
+
+---
+
+# 20. Traditional shutdown commands
+
+OpenRC's underlying shutdown mechanism is:
+
+```sh
+openrc-shutdown
+```
+
+Examples:
+
+```sh
+openrc-shutdown -r now
+```
+
+Reboot.
+
+```sh
+openrc-shutdown -h now
+```
+
+Halt/power off, depending on the requested mode and system configuration.
+
+A future companion CRUX package can provide the traditional commands:
+
+```text
+reboot
+poweroff
+halt
+shutdown
+telinit
+```
+
+while delegating their operation to OpenRC.
+
+This preserves the traditional CRUX/Linux command interface while keeping OpenRC as the actual init/shutdown implementation.
+
+---
+
+# 21. Final verification
+
+After the first successful boot:
+
+```sh
+ps
+```

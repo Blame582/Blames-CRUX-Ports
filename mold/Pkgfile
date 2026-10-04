@@ -1,0 +1,24 @@
+# Description: Faster linker
+# URL: https://github.com/rui314/mold
+# Maintainer: blame
+# Depends on: zstd
+
+name=mold
+version=2.41.0
+release=1
+source=(https://github.com/rui314/mold/archive/refs/tags/v$version.tar.gz)
+renames=(mold-$version.tar.gz)
+md5sums=(258c1456ea2716c1c63c3fa4595c9041)
+
+build() {
+	cd $name-$version
+
+	cmake -DCMAKE_BUILD_TYPE=Release \
+	      -DCMAKE_CXX_COMPILER=g++ \
+	      -DCMAKE_INSTALL_PREFIX=/usr \
+	      -B build
+
+	cmake --build build -j$(nproc)
+
+	cmake --build build --target install -- DESTDIR=$PKG
+}
