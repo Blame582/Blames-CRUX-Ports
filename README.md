@@ -141,13 +141,12 @@ A maintained port may contain:
 
 ```text
 port/
-├── Pkgfile
-├── README.md
-├── files/
-│   ├── patches
-│   ├── configuration files
-│   └── service files
-└── ...
+        Pkgfile
+        README.md
+        files/
+                patches
+                configuration files
+                service files
 ```
 
 The exact structure depends on the requirements of the individual port.
