@@ -1,0 +1,25 @@
+# Description: OpenRC init system
+# URL: https://github.com/OpenRC/openrc
+# Maintainer: blame
+# Build Date: 10/11/2026
+
+name=openrc
+version=0.64.1
+release=1
+
+source=(https://github.com/OpenRC/openrc/archive/refs/tags/${version}.tar.gz)
+
+build() {
+    cd ${name}-${version}
+
+    meson setup build \
+        --prefix=/usr \
+        --sbindir=/sbin \
+        --bindir=/bin \
+        --libexecdir=/usr/libexec \
+        --sysconfdir=/etc \
+        --localstatedir=/var \
+        --buildtype=release
+
+    DESTDIR=${PKG} ninja -C build install
+}

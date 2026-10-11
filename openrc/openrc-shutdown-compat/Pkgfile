@@ -1,0 +1,78 @@
+# Description: Traditional shutdown/reboot command compatibility for OpenRC
+# URL: https://github.com/Blame582/openrc-shutdown-compat
+# Maintainer: blame
+
+name=openrc-shutdown-compat
+version=0.1
+release=1
+
+source=()
+
+build() {
+    install -d "$PKG/usr/bin"
+
+    cat > "$PKG/usr/bin/$name" << 'EOF'
+#!/bin/sh
+
+prog="${0##*/}"
+
+case "$prog" in
+    reboot)
+        exec /sbin/openrc-shutdown -r now
+        ;;
+
+    halt|poweroff)
+        exec /sbin/openrc-shutdown -p now
+        ;;
+
+    telinit)
+        case "$1" in
+            0)
+                exec /sbin/openrc-shutdown -p now
+                ;;
+            6)
+                exec /sbin/openrc-shutdown -r now
+                ;;
+            *)
+                echo "Usage: telinit {0|6}" >&2
+                exit 1
+                ;;
+        esac
+        ;;
+
+    shutdown)
+        case "$1" in
+            -r)
+                exec /sbin/openrc-shutdown -r "${2:-now}"
+                ;;
+
+            -h|-H|-P)
+                exec /sbin/openrc-shutdown -p "${2:-now}"
+                ;;
+
+            now|"")
+                exec /sbin/openrc-shutdown -p now
+                ;;
+
+            *)
+                echo "Usage: shutdown [-h|-H|-P|-r] [now]" >&2
+                exit 1
+                ;;
+        esac
+        ;;
+
+    *)
+        echo "Unknown command: $prog" >&2
+        exit 1
+        ;;
+esac
+EOF
+
+    chmod 755 "$PKG/usr/bin/$name"
+
+    ln -sf "$name" "$PKG/usr/bin/shutdown"
+    ln -sf "$name" "$PKG/usr/bin/reboot"
+    ln -sf "$name" "$PKG/usr/bin/halt"
+    ln -sf "$name" "$PKG/usr/bin/poweroff"
+    ln -sf "$name" "$PKG/usr/bin/telinit"
+}

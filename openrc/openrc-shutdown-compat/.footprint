@@ -1,0 +1,8 @@
+drwxr-xr-x	blame/blame	usr/
+drwxr-xr-x	blame/blame	usr/bin/
+lrwxrwxrwx	blame/blame	usr/bin/halt -> openrc-shutdown-compat
+-rwxr-xr-x	blame/blame	usr/bin/openrc-shutdown-compat
+lrwxrwxrwx	blame/blame	usr/bin/poweroff -> openrc-shutdown-compat
+lrwxrwxrwx	blame/blame	usr/bin/reboot -> openrc-shutdown-compat
+lrwxrwxrwx	blame/blame	usr/bin/shutdown -> openrc-shutdown-compat
+lrwxrwxrwx	blame/blame	usr/bin/telinit -> openrc-shutdown-compat
