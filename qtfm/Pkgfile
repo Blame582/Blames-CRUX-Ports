@@ -1,0 +1,19 @@
+# Description: Qt6 file manager
+# URL: https://github.com/Blame582/qtfm
+# Maintainer: blame
+# Depends on: qt6-base qt6-multimedia
+
+name=qtfm
+version=6.3.1
+release=1
+_commit=3f8628fb448aad3a9cce5e70a560e76b8cdbf5b0
+source=(https://github.com/Blame582/qtfm/archive/$_commit.tar.gz)
+renames=(qtfm-$version.tar.gz)
+
+build() {
+    cd qtfm-$_commit
+
+    qmake6 qtfm.pro PREFIX=/usr
+    make -j$(nproc)
+    make INSTALL_ROOT="$PKG" install
+}
