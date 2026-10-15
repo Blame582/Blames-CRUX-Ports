@@ -1,0 +1,20 @@
+# Description: PySolFC solitaire card game collection
+# URL: https://pysolfc.sourceforge.io/
+# Maintainer: blame
+
+name=pysolfc
+version=3.6.1
+release=1
+source=(pysolfc-$version.tar.xz)
+
+build() {
+    cd "$SRC/pysolfc-$version"
+
+    python3 setup.py install \
+        --root="$PKG" \
+        --prefix=/usr \
+        --optimize=1
+
+    install -Dm644 COPYING "$PKG/usr/share/licenses/$name/COPYING"
+    install -Dm644 README.md "$PKG/usr/share/doc/$name/README.md"
+}
